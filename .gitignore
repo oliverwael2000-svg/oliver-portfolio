@@ -1,0 +1,4 @@
+.DS_Store
+*.tmp.mp4
+.vercel
+node_modules

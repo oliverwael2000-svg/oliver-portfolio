@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oliver Wael — Creative Director</title>
+<meta name="description" content="Oliver Wael — creative director and founder of OliMedia. Design, video, motion, AI films and 3D.">
+<meta name="theme-color" content="#050608">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/who/sit/body.webp">
+<link rel="preload" as="image" href="assets/who/sit/head-front.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="brand__mark">O</span>Oliver Wael</a>
+  <nav class="nav__links"><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <a href="mailto:oliverwael2000@gmail.com" class="btn btn--blue btn--sm">Let's talk</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero__bg"></div>
+  <div class="hero__spot"></div>
+  <h1 class="hero__title"><span class="hero__hi">Creative Director · OliMedia</span><span class="hero__name">Oliver <em>Wael</em></span></h1>
+
+  <div class="stage" id="stage"></div>
+  <canvas class="paint" id="paint"></canvas>
+  <div class="logos" id="logos"></div>
+
+  <div class="hero__foot">
+    <a href="#work" class="btn btn--white">See the work <span>↓</span></a>
+    <p class="hint" id="hint"><i></i><span id="hintTxt">Pick a tool — each one opens a scene</span></p>
+  </div>
+  <button class="back" id="back" aria-label="Back">← Back to my chair</button>
+</section>
+
+<section class="sx" id="work">
+  <header class="sx-head">
+    <span class="eyebrow">Selected work · 2019 — 2026</span>
+    <h2 class="sx-h">The <em>work</em></h2>
+    <dl class="sx-stats" id="sxStats"></dl>
+  </header>
+  <nav class="sx-nav" id="sxNav" aria-label="Disciplines"></nav>
+  <div id="sxChapters"></div>
+</section>
+
+<footer class="contact" id="contact">
+  <h2>Let's make something <em>unforgettable.</em></h2>
+  <div class="contact__row">
+    <a class="btn btn--blue btn--lg" href="mailto:oliverwael2000@gmail.com">oliverwael2000@gmail.com</a>
+    <a class="btn btn--ghost btn--lg" href="https://wa.me/201206866617" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <a class="btn btn--ghost btn--lg" href="https://www.behance.net/oliverwael" target="_blank" rel="noopener">Behance ↗</a>
+  </div>
+  <div class="foot"><span>© 2026 Oliver Wael · OliMedia</span><span>Cairo, Egypt</span></div>
+</footer>
+
+<div class="sx-lb" id="sxLb" aria-hidden="true" role="dialog" aria-label="Viewer">
+  <div class="sx-lb__bar"><span id="sxLbT"></span><span id="sxLbN"></span><button type="button" id="sxLbX" aria-label="Close">✕</button></div>
+  <div class="sx-lb__stage" id="sxLbS"></div>
+  <button type="button" class="sx-lb__nav sx-lb__p" id="sxLbP" aria-label="Previous">←</button>
+  <button type="button" class="sx-lb__nav sx-lb__n" id="sxLbNx" aria-label="Next">→</button>
+</div>
+
+<script src="assets/showcase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/showcase.js"></script>
+</body>
+</html>
