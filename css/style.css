@@ -257,7 +257,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .sx-singles{margin-top:clamp(14px,1.6vw,24px)}
 .sx-bd__b>.sx-singles:first-child{margin-top:0}
 /* branding case studies */
-.sx-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,22px)}
+.sx-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,22px)}
 .sx-logo{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
   transition:border-color .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
 .sx-logo:hover,.sx-logo:focus-visible{border-color:rgba(60,90,255,.6);transform:translateY(-4px);box-shadow:0 24px 60px -20px rgba(40,70,255,.45)}
