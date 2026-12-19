@@ -15,10 +15,10 @@ const touch = matchMedia('(hover:none)').matches;
 const mmss = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
 const CH = [
   { id:'branding', n:'01', t:'Brand', it:'identities', sub:'Identity systems from name to launch — logo, palette, type, packaging and the world around them. Open a brand to see its full identity.', kind:'brand', data:BR },
-  { id:'social', n:'02', t:'Social media', it:'designs', sub:'Campaigns, key visuals and feeds for every brand I work with — each campaign kept together as one set.', kind:'img', data:S.social },
+  { id:'video', n:'02', t:'Video', it:'editing', sub:'Reels, ads and long-form edits — pacing, sound and story.', kind:'vid', data:S.video },
   { id:'motion', n:'03', t:'Motion', it:'graphics', sub:'Logo stings, explainers, product animation and kinetic type.', kind:'vid', data:S.motion },
-  { id:'video', n:'04', t:'Video', it:'editing', sub:'Reels, ads and long-form edits — pacing, sound and story.', kind:'vid', data:S.video },
-  { id:'ai', n:'05', t:'AI', it:'reels', sub:'Generative films and AI-made campaigns, from prompt to final cut.', kind:'vid', data:S.ai, extra:S.aiv },
+  { id:'ai', n:'04', t:'AI', it:'reels', sub:'Generative films and AI-made campaigns, from prompt to final cut.', kind:'vid', data:S.ai, extra:S.aiv },
+  { id:'social', n:'05', t:'Social media', it:'designs', sub:'Campaigns, key visuals and feeds for every brand I work with — each campaign kept together as one set.', kind:'img', data:S.social },
 ];
 const tot = k => k.reduce((a, b) => a + b.n, 0);
 $('#sxStats').innerHTML = [[tot(S.social) + tot(S.aiv), 'Designs'], [tot(S.motion) + tot(S.video) + tot(S.ai), 'Videos'],
