@@ -36,12 +36,32 @@ function play(v, src){
   hlsLib = hlsLib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/hls.light.min.js'; s.onload = () => ok(window.Hls); s.onerror = no; document.head.appendChild(s); });
   hlsLib.then(H => { if (!v.isConnected) return; if (!H.isSupported()) { v.src = src; return; } hls = new H({ maxBufferLength:20, maxMaxBufferLength:40, backBufferLength:15 }); hls.loadSource(src); hls.attachMedia(v); });
 }
+/* every film has a light 720p copy under vid/l/ (tools/light.py; longer than 2 min = HLS). Phones start on it;
+   bigger screens start on the full film and drop to the light one, at the same second, if the connection cannot keep up */
+const lightOf = it => it[1].replace(/([^/]+?)(\.mp4|\/index\.m3u8)$/, (_, id) => `l/${id}${it[5] > 120 ? '/index.m3u8' : '.mp4'}`);
+/* pictures still on their way would share the connection with the film: they wait until it closes */
+let held = [];
+const hold = () => document.querySelectorAll('#sxChapters img').forEach(i => { if (!i.complete && i.getAttribute('src')) { held.push([i, i.getAttribute('src')]); i.removeAttribute('src'); } });
+const release = () => { held.forEach(([i, u]) => { i.src = u; }); held = []; };
+let slow = Math.min(screen.width, screen.height) < 700;
+function film(v, it){
+  hold();
+  let lite = S.lite && slow, stall = 0, t = 0;
+  const go = () => { v.isConnected && v.play().catch(() => {}); };
+  const load = () => { play(v, lite ? lightOf(it) : it[1]); if (t > .3) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once:true }); };
+  const drop = () => { if (!v.isConnected || lite || !S.lite || v.readyState > 2) return; t = v.currentTime; lite = slow = true; load(); };
+  v.addEventListener('loadeddata', go);   // autoplay alone waits until the whole film could play through
+  v.addEventListener('waiting', () => { clearTimeout(stall); stall = setTimeout(drop, 1500); });
+  v.addEventListener('playing', () => clearTimeout(stall));
+  v.addEventListener('error', () => { if (lite) { lite = false; load(); } });
+  stall = setTimeout(drop, 3500); load();
+}
 function open(list, i, title){ L = { list, title }; li = i; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('sx-lock'); show(); }
-function close(){ if (hls) { hls.destroy(); hls = null; } lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); stage.innerHTML = ''; document.documentElement.classList.remove('sx-lock'); }
+function close(){ release(); if (hls) { hls.destroy(); hls = null; } lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); stage.innerHTML = ''; document.documentElement.classList.remove('sx-lock'); }
 function show(){
   const it = L.list[li], vid = it.length > 5;
   stage.innerHTML = vid ? `<video poster="${it[6] || it[0]}" controls autoplay playsinline></video>` : `<img src="${it[1]}" alt="">`;
-  if (vid) play(stage.firstChild, it[1]);
+  if (vid) film(stage.firstChild, it);
   $('#sxLbT').textContent = L.title; $('#sxLbN').textContent = `${li + 1} / ${L.list.length}`;
 }
 const step = d => { li = (li + d + L.list.length) % L.list.length; show(); };

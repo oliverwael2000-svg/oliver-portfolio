@@ -48,13 +48,13 @@ const META = {};
 const loadMeta = n => META[n] !== undefined ? Promise.resolve(META[n])
   : fetch(`assets/who/${n}/meta.json`).then(r => r.ok ? r.json() : null).catch(() => null).then(m => (META[n] = m));
 const decode = src => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
-const preloadWho = async n => { const m = await loadMeta(n); if (m) await Promise.all([decode(`assets/who/${n}/body.webp`), ...m.heads.map(k => decode(`assets/who/${n}/head-${k}.webp`))]); return m; };
+const preloadWho = async n => { const m = await loadMeta(n); if (m) { const hd = k => decode(`assets/who/${n}/head-${k}.webp`); await Promise.all([decode(`assets/who/${n}/${m.body || 'body'}.webp`), hd(m.default)]); m.heads.forEach(k => k !== m.default && hd(k)); } return m; };   // show him as soon as the resting pose is in; other expressions follow
 
 class Who {
   constructor(name, parent){
     const m = this.m = META[name]; this.name = name;
     const e = this.e = el('div', 'who who--' + name);
-    const body = new Image(); body.className = 'body'; body.alt = ''; body.draggable = false; body.src = `assets/who/${name}/body.webp`;
+    const body = new Image(); body.className = 'body'; body.alt = ''; body.draggable = false; body.src = `assets/who/${name}/${m.body || 'body'}.webp`;
     e.appendChild(body);
     const [L, T, hw, hh] = m.head;
     const hd = this.head = el('div', 'head');
