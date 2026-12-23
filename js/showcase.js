@@ -34,13 +34,13 @@ function play(v, src){
   if (hls) { hls.destroy(); hls = null; }
   if (!src.endsWith('.m3u8') || v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; return; }
   hlsLib = hlsLib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/hls.light.min.js'; s.onload = () => ok(window.Hls); s.onerror = no; document.head.appendChild(s); });
-  hlsLib.then(H => { if (!v.isConnected) return; if (!H.isSupported()) { v.src = src; return; } hls = new H(); hls.loadSource(src); hls.attachMedia(v); });
+  hlsLib.then(H => { if (!v.isConnected) return; if (!H.isSupported()) { v.src = src; return; } hls = new H({ maxBufferLength:20, maxMaxBufferLength:40, backBufferLength:15 }); hls.loadSource(src); hls.attachMedia(v); });
 }
 function open(list, i, title){ L = { list, title }; li = i; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('sx-lock'); show(); }
 function close(){ if (hls) { hls.destroy(); hls = null; } lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); stage.innerHTML = ''; document.documentElement.classList.remove('sx-lock'); }
 function show(){
   const it = L.list[li], vid = it.length > 5;
-  stage.innerHTML = vid ? `<video poster="${it[0]}" controls autoplay playsinline></video>` : `<img src="${it[1]}" alt="">`;
+  stage.innerHTML = vid ? `<video poster="${it[6] || it[0]}" controls autoplay playsinline></video>` : `<img src="${it[1]}" alt="">`;
   if (vid) play(stage.firstChild, it[1]);
   $('#sxLbT').textContent = L.title; $('#sxLbN').textContent = `${li + 1} / ${L.list.length}`;
 }
